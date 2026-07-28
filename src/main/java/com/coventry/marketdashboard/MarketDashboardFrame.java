@@ -77,10 +77,9 @@ public final class MarketDashboardFrame extends JFrame {
     private static final Color GREEN = new Color(25, 151, 91);
     private static final Color RED = new Color(202, 55, 72);
     private static final Color AMBER = new Color(196, 120, 20);
-    private static final List<String> SYMBOLS =
-            Collections.unmodifiableList(Arrays.asList("AAPL", "GOOG", "MSFT"));
-    private static final DateTimeFormatter COMPLETION_TIME =
-            DateTimeFormatter.ofPattern("HH:mm:ss").withZone(ZoneId.systemDefault());
+    private static final List<String> SYMBOLS = Collections.unmodifiableList(Arrays.asList("AAPL", "GOOG", "MSFT"));
+    private static final DateTimeFormatter COMPLETION_TIME = DateTimeFormatter.ofPattern("HH:mm:ss")
+            .withZone(ZoneId.systemDefault());
 
     private final transient BlockingQueue<StockQuote> quoteQueue = new ArrayBlockingQueue<>(250);
     private final transient MarketDataStore historicalData = new MarketDataStore(2_500);
@@ -97,10 +96,10 @@ public final class MarketDashboardFrame extends JFrame {
 
     private final transient Map<String, IndicatorResult> latestIndicatorResults = new LinkedHashMap<>();
     private final transient Map<String, JLabel> latestPriceLabels = new LinkedHashMap<>();
-    private final AtomicReference<AtomicBoolean> activeCalculationCancellation =
-            new AtomicReference<>(new AtomicBoolean(false));
-    private final transient List<CompletableFuture<IndicatorResult>> activeCalculationFutures =
-            Collections.synchronizedList(new ArrayList<>());
+    private final AtomicReference<AtomicBoolean> activeCalculationCancellation = new AtomicReference<>(
+            new AtomicBoolean(false));
+    private final transient List<CompletableFuture<IndicatorResult>> activeCalculationFutures = Collections
+            .synchronizedList(new ArrayList<>());
 
     private transient Future<?> producerFuture;
     private transient Future<?> consumerFuture;
@@ -364,10 +363,8 @@ public final class MarketDashboardFrame extends JFrame {
         }
 
         quoteQueue.clear();
-        producerExecutor =
-                Executors.newSingleThreadExecutor(new NamedThreadFactory("market-producer"));
-        consumerExecutor =
-                Executors.newSingleThreadExecutor(new NamedThreadFactory("quote-consumer"));
+        producerExecutor = Executors.newSingleThreadExecutor(new NamedThreadFactory("market-producer"));
+        consumerExecutor = Executors.newSingleThreadExecutor(new NamedThreadFactory("quote-consumer"));
         producerFuture = producerExecutor.submit(new MarketSimulator(
                 quoteQueue,
                 feedRunning,
@@ -484,8 +481,7 @@ public final class MarketDashboardFrame extends JFrame {
         AtomicBoolean cancellation = new AtomicBoolean(false);
         activeCalculationCancellation.set(cancellation);
         Map<String, AtomicInteger> progressBySymbol = new LinkedHashMap<>();
-        Map<String, IndicatorResult> completedResults =
-                Collections.synchronizedMap(new LinkedHashMap<>());
+        Map<String, IndicatorResult> completedResults = Collections.synchronizedMap(new LinkedHashMap<>());
         List<CompletableFuture<IndicatorResult>> futures = new ArrayList<>();
         activeCalculationFutures.clear();
 
@@ -766,8 +762,7 @@ public final class MarketDashboardFrame extends JFrame {
         @Override
         public Thread newThread(Runnable task) {
             Thread thread = new Thread(task, prefix + "-" + sequence.getAndIncrement());
-            thread.setUncaughtExceptionHandler((failedThread, failure) ->
-                    failure.printStackTrace(System.err));
+            thread.setUncaughtExceptionHandler((failedThread, failure) -> failure.printStackTrace(System.err));
             return thread;
         }
     }
