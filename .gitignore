@@ -1,0 +1,12 @@
+# Java build output
+build/
+dist/
+out/
+target/
+*.class
+*.jar
+
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+*.log
